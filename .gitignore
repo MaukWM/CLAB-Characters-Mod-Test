@@ -18,3 +18,6 @@ Thumbs.db
 
 # Per-dev environment paths, written by tools/dev-link.ps1
 tools/dev-paths.local.json
+
+# Local-only dev/test tooling and test models, never committed
+local_scripts/
