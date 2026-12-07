@@ -34,6 +34,31 @@ off ones the game gives Cirno.
 - [docs/ABILITIES.md](docs/ABILITIES.md) - writing an ability, adding vs replacing the game's own
 - [docs/GAME-NOTES.md](docs/GAME-NOTES.md) - what the mod relies on inside the game, for when a patch breaks it
 
+### Giving a character a model
+
+Put a `model.glb` in the character's folder, with an optional `texture.png` next to it:
+
+```
+charmodtest/characters/marisa/
+  character.json
+  model.glb      mesh + armature, exported from Blender
+  texture.png    if this is provided, it will texture the model, if not code will default to what's in the .glb
+  portrait.png   the picker portrait
+```
+
+The model is worn on Cirno's own skeleton, so it plays Cirno's animations. For that to look right:
+
+- Build it on Cirno's rig and keep her bone names and rest pose. If extra bones are added, those will
+  move rigidly with their nearest parent bone that Cirno has.
+- Skin every mesh to the armature. Meshes that aren't skinned are skipped.
+- Use one opaque texture. The model gets Cirno's material (unshaded, sharp pixels), so transparency
+  and colour tints set in Blender are not kept. If you want this not to be overridden, please ask the dev nicely to make the necessary changes.
+
+On load, the Output panel prints `CharModTest Model: loaded ...`, a line for each bone that follows a
+parent, and a warning if the rig differs from Cirno's, so please always look at the logs when testing new models.
+
+Not supported yet: the model's own animations and facial expressions (the face stays as painted).
+
 ## Development setup
 
 From the repo root:
@@ -58,6 +83,10 @@ It finds the decompiled project and the Steam install on its own - folder names 
 `-Decomp` / `-SteamDir` if it can't, or `-SkipSteam` / `-SkipDecomp` for one environment only.
 
 Undo with `tools\dev-unlink.ps1`.
+
+## Credits
+
+- **Everlasting Maya** - Marisa's model and texture
 
 ## License
 
