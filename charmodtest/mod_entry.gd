@@ -4,6 +4,7 @@ extends Node
 const MOD_DIR = "res://charmodtest/"
 
 const StatsApplier := preload("res://charmodtest/scripts/stats_applier.gd")
+const ModelLoader := preload("res://charmodtest/scripts/model_loader.gd")
 
 var registry: Node
 var config: Node
@@ -52,6 +53,7 @@ func on_player_ready(player: Node) -> void:
 	StatsApplier.apply(player, def.get("stats", {}))
 	player.disabled_abilities = def.get("disable", [])
 	_add_abilities(player, def.get("abilities", {}))
+	ModelLoader.apply(player, str(def.get("dir", "")))
 	print("CharModTest: player ready as %s" % registry.display_name(id))
 
 
