@@ -15,8 +15,8 @@ The key is the file name: `"dash"` loads `charmodtest/abilities/dash.gd`.
 
 ## Writing one
 
-Extend `ability.gd` and implement `activate()`. Everything else - triggering, cooldown, gating, key
-binding - is handled by the base.
+Extend `ability.gd` and implement `activate()`. Triggering and key binding are handled by the base;
+for gating and cooldown, `activate()` calls `can_activate()` and `start_cooldown()` as below.
 
 ```gdscript
 extends "res://charmodtest/abilities/ability.gd"
@@ -62,12 +62,11 @@ through `check_*` methods that `player_modded.gd` overrides.
 ```
 
 Valid names are the three slots above. The game switches these flags back on as the player picks the
-abilities up, so `player_modded.gd` holds them off every frame. There is a one-frame window on the
-pickup where the game's own check still runs.
+abilities up, so `player_modded.gd` holds them off every frame.
 
 ## Where the game knowledge lives
 
-`player_modded.gd` is the only file that knows how the game is wired - which flag belongs to which
+`player_modded.gd` is the only file that knows how the game's abilities are wired - which flag belongs to which
 slot, which button maps to which check, and how to read the model's facing (`player.facing()`).
 Abilities should never reach into the game's nodes directly; if one needs something new, add a
 helper there instead.
