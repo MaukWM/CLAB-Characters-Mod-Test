@@ -78,9 +78,9 @@ animation timing. The mod warns if you set one without the other.
 **Tumble Dust** — `tumble_dust_min_scale` `tumble_dust_max_scale`
 
 The three `*_ability_unlocked` flags are normally unlocked through progression. Setting one does not
-give the ability from the start: all three need energy, which is 0 until the first power portion. Do not
-set `ice_platform_ability_unlocked`: the game only gives the ice platform its charge when it unlocks the
-flag itself, so a character that starts with the flag is left without a charge.
+give the ability from the start: float and flutter jump need energy, which is 0 until the first power
+portion. Do not set `ice_platform_ability_unlocked`: the game only gives the ice platform its charge when
+it unlocks the flag itself, so in a new game a character that starts with the flag is left without a charge.
 
 ## Testing
 
