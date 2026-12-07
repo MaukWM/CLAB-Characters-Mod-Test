@@ -1,8 +1,7 @@
 # Adding a character
 
 A character is a folder under `charmodtest/characters/` containing `character.json`. No code needed.
-Copy `characters/_example/` (folders starting with `_` are skipped by the registry), rename it, and
-edit. The folder name is the character's id.
+The folder name is the character's id.
 
 ```
 charmodtest/characters/marisa/character.json
@@ -78,8 +77,10 @@ animation timing. The mod warns if you set one without the other.
 
 **Tumble Dust** — `tumble_dust_min_scale` `tumble_dust_max_scale`
 
-The three `*_ability_unlocked` flags are normally unlocked through progression. Setting one gives the
-character that ability from the start, which changes gameplay rather than just feel.
+The three `*_ability_unlocked` flags are normally unlocked through progression. Setting one does not
+give the ability from the start: all three need energy, which is 0 until the first power portion. Do not
+set `ice_platform_ability_unlocked`: the game only gives the ice platform its charge when it unlocks the
+flag itself, so a character that starts with the flag is left without a charge.
 
 ## Testing
 
